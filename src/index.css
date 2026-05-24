@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --animate-fade-in-up: fadeInUp 0.5s ease-out;
   --animate-scale-in: scaleIn 0.3s ease-out;
@@ -25,6 +27,13 @@ body {
   /* slate-50 */
   color: #0f172a;
   /* slate-900 */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  color-scheme: dark;
 }
 
 /* Animations */
