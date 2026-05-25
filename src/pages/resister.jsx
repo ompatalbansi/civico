@@ -61,16 +61,17 @@ function Resister(props) {
             
         };
         
-        const multipartData = new FormData();
-
-        Object.entries(complaintData).forEach(([key, value]) => {
-            multipartData.append(key, value);
-        });
+     
 
 
 
         try {
-            const res = await axios.post(import.meta.env.VITE_API+"/"+ import.meta.env.VITE_API_KEY +"/v1/complaints/register", multipartData)
+            const res = await axios.post(import.meta.env.VITE_API+"/"+ import.meta.env.VITE_API_KEY +"/v1/complaints/register", complaintData,
+    {             
+        headers: {
+            "Content-Type": "application/json"
+        },
+    })
             setSubmittedId(res.data._id);
             navigator.clipboard.writeText(res.data._id); // Auto-copy ID
             addToast("Complaint registered successfully!", "success");
