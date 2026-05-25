@@ -161,7 +161,7 @@ http://localhost:5000/{API_KEY}/v1
 | GET | `/:id` | Get complaint details | No |
 | PATCH | `/:id/status` | Update complaint status | Yes |
 | DELETE | `/:id` | Delete complaint | No |
-| POST | `/loginadmin` | Admin login | No |
+| POST | `/auth/loginadmin` | Admin login | No |
 | GET | `/login/auth` | Check admin auth | Yes |
 
 ### Example Request
