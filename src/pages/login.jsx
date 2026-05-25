@@ -40,7 +40,10 @@ function Login() {
         setLoading(true);
 
         try {
-            const res = await axios.post(import.meta.env.VITE_API+"/"+ import.meta.env.VITE_API_KEY +"/v1/auth/loginadmin",{userName:email, password: password}, {withCredentials: true})
+            const res = await axios.post(import.meta.env.VITE_API+"/"+ import.meta.env.VITE_API_KEY +"/v1/auth/loginadmin",{userName:email, password: password}, {withCredentials: true},{
+    headers: {
+      "Content-Type": "application/json",
+    },})
             if(res.status == 200){
                 addToast('Login Successful!', 'success');
             navigate('/admin'); 
