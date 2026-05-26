@@ -83,7 +83,7 @@ function Login() {
                         <p className="text-slate-500 dark:text-slate-400 font-medium mt-2 transition-colors duration-300">Secure access for officials only</p>
                     </div>
 
-                    <form onSubmit={handleLogin} className="space-y-6">
+                    <form method="POST" onSubmit={handleLogin} className="space-y-6">
                         <div className="space-y-4">
                             <div className="relative group/input">
                                 <label className="text-[10px] font-black text-slate-400 dark:text-slate-400 uppercase tracking-widest ml-4 mb-2 block transition-colors duration-300">Email Address</label>
