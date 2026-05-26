@@ -43,7 +43,7 @@ function Login() {
             const res = await axios.post(import.meta.env.VITE_API+"/"+ import.meta.env.VITE_API_KEY +"/v1/auth/loginadmin",{userName:email, password: password}, {
                     withCredentials: true,
                     headers: {
-                      "Content-Type": "application/json",
+                      "Content-Type": "application/x-www-form-urlencoded",
                     },
             }
                                         )
