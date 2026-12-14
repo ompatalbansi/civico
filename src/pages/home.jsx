@@ -1,108 +1,75 @@
 import { Link } from 'react-router-dom';
 import LottieAnimation from "../lottie";
 import home from "../aminations/Placement Assistance.json";
-import { useCookies } from "react-cookie";
-
 function Home() {
-    // const { cookies } = useCookies();
-    // console.log(cookies.accessToken);
     return (
-        <div className="container mx-auto px-4 max-w-[1200px] animate-fade-in-up">
-            {/* Hero Section */}
-            <div className="flex flex-col lg:flex-row items-center py-20 min-h-[85vh] relative overflow-hidden">
-                <div className="lg:w-1/2 mb-12 lg:mb-0">
-                    <span className="inline-block bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 mb-4 px-4 py-1.5 rounded-full shadow-sm font-bold text-sm">
-                        <i className="fas fa-check-circle mr-1"></i> #1 Complaint Management System
-                    </span>
-                    <h1 className="text-5xl lg:text-6xl font-extrabold mb-4 leading-tight text-slate-900 dark:text-white tracking-tight">
-                        Transforming Civic Issues into <span className="bg-clip-text text-blue-600 dark:text-blue-400">Smart Solutions</span>
-                    </h1>
-                    <p className="text-xl text-gray-500 dark:text-gray-300 mb-8 leading-relaxed max-w-xl">
-                        Empower your community by reporting issues instantly. Track progress in real-time and ensure a better living environment for everyone.
-                    </p>
-                    <div className="flex flex-wrap gap-4">
-                        <Link to="/register" className="inline-flex items-center bg-gradient-to-r from-indigo-600 to-blue-500 text-white px-8 py-3 rounded-full font-bold transition-all duration-300 shadow-lg hover:-translate-y-0.5 hover:shadow-indigo-200/50 dark:hover:shadow-indigo-500/50 hover:text-white no-underline">
-                            <i className="fas fa-paper-plane mr-2"></i> Report Issue
-                        </Link>
-                        <Link to="/track" className="inline-flex items-center border-2 border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 px-8 py-3 rounded-full font-bold transition-all duration-300 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white hover:shadow-lg no-underline">
-                            <i className="fas fa-search mr-2"></i> Track Status
-                        </Link>
-                    </div>
-
-                    <div className="mt-12 bg-white dark:bg-slate-800 p-8 rounded-3xl grid grid-cols-3 text-center shadow-sm dark:shadow-lg dark:shadow-slate-900">
-                        <div className="border-r border-gray-200 dark:border-slate-700">
-                            <h3 className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-0">50k+</h3>
-                            <small className="text-gray-500 dark:text-gray-400 font-medium">Complaints Solved</small>
+        <div className="bg-slate-50 dark:bg-slate-950 animate-fade-in">
+            <main className="max-w-6xl mx-auto px-5">
+                <section className="grid lg:grid-cols-[1.1fr_.9fr] gap-10 items-center min-h-[520px] py-14">
+                    <div>
+                        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300">
+                            <i className="fas fa-check-circle"></i>
+                            Civic issue reporting
+                        </p>
+                        <h1 className="max-w-2xl text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-slate-950 dark:text-white">
+                            Help improve your community.
+                        </h1>
+                        <p className="mt-5 max-w-xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+                            Report local problems, share their location, and follow every update in one simple place.
+                        </p>
+                        <div className="mt-8 flex flex-wrap gap-3">
+                            <Link to="/register" className="inline-flex h-12 items-center gap-2 rounded-lg bg-blue-600 px-5 font-semibold text-white no-underline shadow-sm transition-colors hover:bg-blue-700">
+                                <i className="fas fa-plus"></i> Report an issue
+                            </Link>
+                            <Link to="/track" className="inline-flex h-12 items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 font-semibold text-slate-700 no-underline transition-colors hover:border-slate-400 hover:text-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600">
+                                <i className="fas fa-search"></i> Track status
+                            </Link>
                         </div>
-                        <div className="border-r border-gray-200 dark:border-slate-700">
-                            <h3 className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-0">98%</h3>
-                            <small className="text-gray-500 dark:text-gray-400 font-medium">Resolution Rate</small>
-                        </div>
-                        <div>
-                            <h3 className="text-3xl font-extrabold text-blue-600 dark:text-blue-400 mb-0">24h</h3>
-                            <small className="text-gray-500 dark:text-gray-400 font-medium">Avg. Response</small>
+                        <div className="mt-10 grid grid-cols-3 max-w-xl border-y border-slate-200 py-5 dark:border-slate-800">
+                            <div><strong className="block text-xl text-slate-950 dark:text-white">50k+</strong><span className="text-sm text-slate-500 dark:text-slate-400">Issues solved</span></div>
+                            <div className="border-l border-slate-200 pl-5 dark:border-slate-800"><strong className="block text-xl text-slate-950 dark:text-white">98%</strong><span className="text-sm text-slate-500 dark:text-slate-400">Resolution rate</span></div>
+                            <div className="border-l border-slate-200 pl-5 dark:border-slate-800"><strong className="block text-xl text-slate-950 dark:text-white">24h</strong><span className="text-sm text-slate-500 dark:text-slate-400">Average response</span></div>
                         </div>
                     </div>
-                </div>
-
-                <div className="lg:w-1/2 text-center">
-                    <div className="relative animate-float drop-shadow-2xl">
-                        <div className="bg-white dark:bg-slate-800 rounded-full mx-auto flex items-center justify-center p-8 w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] shadow-inner dark:shadow-lg">
+                    <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-10">
+                        <div className="mx-auto max-w-sm">
                             <LottieAnimation lotti={home} height={300} width={300} />
                         </div>
+                    </div>
+                </section>
 
-                        {/* Floating Cards (Decorative) */}
-                        <div className="absolute top-0 right-0 bg-white/70 dark:bg-slate-800/70 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/30 dark:border-slate-700/50 animate-float delay-700 hidden sm:block">
-                            <i className="fas fa-check-circle text-green-500 mr-2"></i> <span className="dark:text-gray-200">Issue Resolved</span>
-                        </div>
-                        <div className="absolute bottom-10 left-0 bg-white/70 dark:bg-slate-800/70 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-white/30 dark:border-slate-700/50 animate-float hidden sm:block">
-                            <i className="fas fa-user-clock text-yellow-500 mr-2"></i> <span className="dark:text-gray-200">Agent Assigned</span>
-                        </div>
+                <section className="py-12">
+                    <div className="mb-8">
+                        <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">How it works</p>
+                        <h2 className="mt-1 text-3xl font-bold text-slate-950 dark:text-white">One clear process</h2>
                     </div>
-                </div>
-            </div>
+                    <div className="grid md:grid-cols-3 gap-4">
+                        {[
+                            { icon: 'fa-bolt', title: 'Report quickly', text: 'Add the details and location of the issue in a few minutes.' },
+                            { icon: 'fa-location-dot', title: 'Get routed', text: 'Your complaint reaches the department responsible for the area.' },
+                            { icon: 'fa-route', title: 'Track progress', text: 'Use your reference ID to check updates from submission to resolution.' }
+                        ].map((item) => (
+                            <article key={item.title} className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+                                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+                                    <i className={`fas ${item.icon}`}></i>
+                                </div>
+                                <h3 className="text-lg font-bold text-slate-950 dark:text-white">{item.title}</h3>
+                                <p className="mt-2 leading-7 text-slate-600 dark:text-slate-400">{item.text}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
 
-            {/* Features Section */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-                <div className="group bg-white dark:bg-slate-800 p-8 border border-gray-100 dark:border-slate-700 rounded-3xl shadow-sm hover:shadow-2xl hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-300">
-                    <div className="w-[70px] h-[70px] rounded-full bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-6 mx-auto transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:[ transform:rotateY(180deg) ] text-2xl">
-                        <i className="fas fa-bolt"></i>
+                <section className="my-12 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 rounded-2xl border border-slate-200 bg-white p-7 dark:border-slate-800 dark:bg-slate-900">
+                    <div>
+                        <h2 className="text-2xl font-bold text-slate-950 dark:text-white">See an issue in your area?</h2>
+                        <p className="mt-2 text-slate-600 dark:text-slate-400">Send it to the right civic team today.</p>
                     </div>
-                    <h4 className="text-xl font-bold mb-4 text-center text-slate-900 dark:text-white">Instant Reporting</h4>
-                    <p className="text-gray-500 dark:text-gray-400 text-center leading-relaxed">
-                        Submit complaints in seconds with our user-friendly interface. No account required for quick submissions.
-                    </p>
-                </div>
-                <div className="group bg-white dark:bg-slate-800 p-8 border border-gray-100 dark:border-slate-700 rounded-3xl shadow-sm hover:shadow-2xl hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-300">
-                    <div className="w-[70px] h-[70px] rounded-full bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-6 mx-auto transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white text-2xl">
-                        <i className="fas fa-map-marked-alt"></i>
-                    </div>
-                    <h4 className="text-xl font-bold mb-4 text-center text-slate-900 dark:text-white">Geo-Tagging</h4>
-                    <p className="text-gray-500 dark:text-gray-400 text-center leading-relaxed">
-                        Automatically tag accurate locations to help authorities identify and resolve issues faster.
-                    </p>
-                </div>
-                <div className="group bg-white dark:bg-slate-800 p-8 border border-gray-100 dark:border-slate-700 rounded-3xl shadow-sm hover:shadow-2xl hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-300">
-                    <div className="w-[70px] h-[70px] rounded-full bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-6 mx-auto transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:[ transform:rotateY(180deg)  ] text-2xl">
-                        <i className="fas fa-tasks"></i>
-                    </div>
-                    <h4 className="text-xl font-bold mb-4 text-center text-slate-900 dark:text-white">Real-time Tracking</h4>
-                    <p className="text-gray-500 dark:text-gray-400 text-center leading-relaxed">
-                        Stay updated at every step. Receive SMS and email notifications as your complaint status changes.
-                    </p>
-                </div>
-            </div>
-
-            {/* CTA Section */}
-            <div className="bg-white dark:bg-slate-800 text-center py-16 mb-20 rounded-3xl border border-blue-100/50 dark:border-slate-700">
-                <h2 className="text-3xl font-bold mb-6 text-slate-900 dark:text-white">Ready to Make a Difference?</h2>
-                <p className="text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto text-lg">
-                    Your voice matters. Use our platform to report infrastructure, sanitation, and safety issues in your neighborhood.
-                </p>
-                <Link to="/info" className="inline-flex items-center bg-gray-900 dark:bg-gray-700 text-white px-10 py-3 rounded-full font-bold transition-all duration-300 shadow-lg hover:bg-black dark:hover:bg-gray-600 hover:shadow-xl no-underline">
-                    Learn More <i className="fas fa-arrow-right ml-2"></i>
-                </Link>
-            </div>
+                    <Link to="/register" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-slate-950 px-5 font-semibold text-white no-underline hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700">
+                        Submit complaint <i className="fas fa-arrow-right"></i>
+                    </Link>
+                </section>
+            </main>
         </div>
     )
 }

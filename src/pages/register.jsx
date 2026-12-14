@@ -7,40 +7,40 @@ function Resister(props) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submittedId, setSubmittedId] = useState(null);
     const [showModal, setShowModal] = useState(false);
-    const [location , setLocation] = useState({ latitude : "", longitude:""});
+    const [location, setLocation] = useState({ latitude: "", longitude: "" });
 
 
     const getLocation = () => {
-    return new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                resolve({
-                    latitude: position.coords.latitude,
-                    longitude: position.coords.longitude,
-                });
-            },
-            (error) => {
-                reject(error);
-            },
-            {
-                enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 0,
-            }
-        );
-    });
-   };
-    const setgeoLocation =()=>{
-        
-            getLocation().then((loc)=>{
-                console.log(loc);
-                setLocation(loc);
-            }).catch((err)=>{
-                console.log(err);
-            });
+        return new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    resolve({
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude,
+                    });
+                },
+                (error) => {
+                    reject(error);
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 15000,
+                    maximumAge: 0,
+                }
+            );
+        });
+    };
+    const setgeoLocation = () => {
+
+        getLocation().then((loc) => {
+            console.log(loc);
+            setLocation(loc);
+        }).catch((err) => {
+            console.log(err);
+        });
     }
-    
-    
+
+
     const submitComplaint = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
@@ -58,18 +58,33 @@ function Resister(props) {
             description: formData.get('description'),
             priority: formData.get('priority'),
             status: 'Pending',
-            
+
         };
 
         try {
-            const res = await axios.post(import.meta.env.VITE_API+"/"+ import.meta.env.VITE_API_KEY +"/v1/complaints/register", complaintData)
+            const res = await axios.post(
+                import.meta.env.VITE_API + "/" + import.meta.env.VITE_API_KEY + "/v1/complaints/register",
+                complaintData,
+                { withCredentials: true }
+            );
             setSubmittedId(res.data._id);
             navigator.clipboard.writeText(res.data._id); // Auto-copy ID
             addToast("Complaint registered successfully!", "success");
             form.reset();
+            
         } catch (error) {
+
             console.log("Error adding document: ", error);
+            if (error.response) {
+                console.log("Server response: ", error.response.data);
+                console.log("Server status: ", error.response.status);
+            } else if (error.request) {
+                console.log("No response received: ", error.request);
+            } else {
+                console.log("Request setup error: ", error.message);
+            }
             addToast("Error registering complaint. Please try again.", "error");
+
         } finally {
             setIsSubmitting(false);
         }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './pages/navbar';
 import Home from './pages/home';
-import Resister from './pages/resister';
+import Register from './pages/register';
 import Login from './pages/login';
 import Track from './pages/track';
 import Admin from './pages/admin';
@@ -22,7 +22,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
-          <Route path="/register" element={<Resister />} />
+          <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
           <Route path="/track" element={<Track />} />
           <Route path="/admin" element={<Admin />} />

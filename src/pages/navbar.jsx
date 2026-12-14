@@ -1,67 +1,62 @@
-import {useEffect} from 'react';
+import { useState } from 'react';
 import { Link,useLocation } from 'react-router-dom';
-import { useToast } from '../context/ToastContext';
 import { useTheme } from '../context/ThemeContext';
-// import { Cookies } from 'react-cookie';
 
-function Navbar(props) {
-    const { addToast } = useToast();
+function Navbar() {
     const { isDark, toggleTheme } = useTheme();
     const location = useLocation();
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const closeMenu = () => setMenuOpen(false);
+    const isActive = (path) => location.pathname === path;
+    const navLinkClass = "text-sm font-semibold text-slate-600 dark:text-slate-300 no-underline transition-colors hover:text-blue-600 dark:hover:text-blue-400";
 
     return (
-        <nav className="w-full sticky top-0 z-100 py-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-lg dark:shadow-slate-800 transition-colors duration-300">
-            <div className="max-w-[1200px] mx-auto flex justify-between items-center px-5">
-                <div
-                    className="text-2xl font-extrabold text-[#667eea] cursor-pointer transition-colors duration-300 hover:text-[#764ba2]"
-                    onClick={() => window.location.href = '/'} 
-                > <i className="fa-solid fa-city mr-2"></i>
+        <nav className="w-full sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 dark:border-slate-800 dark:bg-slate-900/95 backdrop-blur-md">
+            <div className="max-w-6xl mx-auto h-16 px-5 flex items-center justify-between">
+                <Link to="/" onClick={closeMenu} className="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white no-underline">
+                    <span className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm">
+                        <i className="fa-solid fa-city"></i>
+                    </span>
                     Civico
-                </div>
-                <div className="flex items-center gap-8">
-                   
-                    <Link to="/home" className="no-underline text-gray-800 dark:text-gray-100 font-medium transition-colors duration-300 relative hover:text-[#667eea] group" aria-disabled="false" >
-                        Home
-                        { location.pathname=="/home"?<><span className="absolute -bottom-1 left-0 h-0.5 bg-[#667eea] w-full"></span></>:
-                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#667eea] transition-all duration-300 group-hover:w-full"></span>
-                         }
-                    </Link>
-                    
-                    {
-                        
-                            <Link to="/register" className="no-underline text-gray-800 dark:text-gray-100 font-medium transition-colors duration-300 relative hover:text-[#667eea] group">
-                                Register Complaint
-                                {location.pathname=="/register"?<><span className="absolute -bottom-1 left-0 h-0.5 bg-[#667eea] w-full"></span></>:
-                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#667eea] transition-all duration-300 group-hover:w-full"></span>
-                                }
-                            </Link>
-                    }
-                    <Link to="/track" className="no-underline text-gray-800 dark:text-gray-100 font-medium transition-colors duration-300 relative hover:text-[#667eea] group">
-                        Track Complaint
-                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#667eea] transition-all duration-300 group-hover:w-full"></span>
-                    </Link>
+                </Link>
 
+                <div className="hidden md:flex items-center gap-7">
+                    <Link to="/home" className={`${navLinkClass} ${isActive('/home') || isActive('/') ? 'text-blue-600 dark:text-blue-400' : ''}`}>Home</Link>
+                    <Link to="/register" className={`${navLinkClass} ${isActive('/register') ? 'text-blue-600 dark:text-blue-400' : ''}`}>Report an issue</Link>
+                    <Link to="/track" className={`${navLinkClass} ${isActive('/track') ? 'text-blue-600 dark:text-blue-400' : ''}`}>Track complaint</Link>
                     <button
                         onClick={toggleTheme}
-                        className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-200 dark:bg-slate-700 text-gray-800 dark:text-yellow-300 transition-all duration-300 hover:shadow-md dark:hover:shadow-lg dark:hover:shadow-purple-500/50"
+                        className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
                         aria-label="Toggle theme"
                     >
-                        {isDark ? (
-                            <i className="fa-solid fa-sun text-lg"></i>
-                        ) : (
-                            <i className="fa-solid fa-moon text-lg"></i>
-                        )}
+                        <i className={isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'}></i>
                     </button>
+                    {location.pathname !== '/login' && (
+                        <Link to="/login" className="rounded-lg border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 no-underline hover:border-blue-600 hover:text-blue-600 dark:hover:text-blue-400">Admin login</Link>
+                    )}
+                </div>
 
-                    {location.pathname=="/" ||location.pathname=="/login" ?<></>:<Link
-                        to="/login"
-                        className="bg-white dark:bg-slate-800 text-black dark:text-white no-underline text-center px-6 py-2 rounded-full font-semibold transition-all duration-300 ease-in-out shadow-md hover:-translate-y-0.5 hover:text-[#f7f7f8] dark:hover:text-white hover:bg-[#667eea] dark:hover:bg-[#667eea] hover:shadow-xl dark:shadow-slate-700"
-                    >
-                        Admin Login
-                    </Link>
-                    }
+                <div className="flex md:hidden items-center gap-2">
+                    <button onClick={toggleTheme} className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300" aria-label="Toggle theme">
+                        <i className={isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon'}></i>
+                    </button>
+                    <button onClick={() => setMenuOpen((open) => !open)} className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200" aria-label="Toggle menu" aria-expanded={menuOpen}>
+                        <i className={menuOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+                    </button>
                 </div>
             </div>
+
+            {menuOpen && (
+                <div className="md:hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-4">
+                    <div className="max-w-6xl mx-auto flex flex-col gap-4">
+                        <Link onClick={closeMenu} to="/home" className={navLinkClass}>Home</Link>
+                        <Link onClick={closeMenu} to="/register" className={navLinkClass}>Report an issue</Link>
+                        <Link onClick={closeMenu} to="/track" className={navLinkClass}>Track complaint</Link>
+                        <Link onClick={closeMenu} to="/login" className={navLinkClass}>Admin login</Link>
+                    </div>
+                </div>
+            )}
         </nav>
     )
 }

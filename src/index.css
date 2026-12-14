@@ -13,7 +13,7 @@
 }
 
 :root {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light;
@@ -23,10 +23,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #f8fafc;
-  /* slate-50 */
+  background-color: #f7f9fc;
   color: #0f172a;
-  /* slate-900 */
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -34,6 +32,19 @@ html.dark body {
   background-color: #0f172a;
   color: #f1f5f9;
   color-scheme: dark;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Animations */
